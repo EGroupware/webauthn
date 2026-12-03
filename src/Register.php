@@ -196,7 +196,11 @@ class Register
 			{
 				case 'delete':
 					$token_repo = new PublicKeyCredentialSourceRepository();
-					$token_repo->delete(['pubkey_id' => $content['webauthn']['selected']]);
+					// only the user's own tokens, like the list in getTokens()
+					$token_repo->delete([
+						'pubkey_id'  => $content['webauthn']['selected'],
+						'account_id' => $GLOBALS['egw_info']['user']['account_id'],
+					]);
 					Api\Framework::message((count($content['webauthn']['selected']) > 1 ?
 						count($content['webauthn']['selected']).' ' : '').lang('Token deleted.'));
 					break;
